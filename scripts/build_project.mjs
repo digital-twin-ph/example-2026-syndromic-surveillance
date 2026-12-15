@@ -94,7 +94,7 @@ for (const w of bundle.workflows) {
     timeField: 'period', method: 'cusum', baselinePeriods: 28, reset: true}};
   const chart = {type: 'chart_output', id: id('chart_output'), x: 1540, y: 40, params: {label: 'Norovirus visits against the threshold',
     figure: 'series', renderer: 'vega-lite', panelsBy: 'measure', seriesMarks: {observed: 'bar', threshold: 'dashed'},
-    chartTitle: 'Visits matching NSSP’s Norovirus v1 by day, against the CUSUM threshold', signals: {from: 'signal', on: 'observed', label: 'signal'}}};
+    chartTitle: 'Visits matching NSSP’s Norovirus v1 by day, against the CUSUM threshold', signals: {from: 'signals', on: 'observed', label: 'signal'}}};
   const out = {type: 'table_output', id: id('table_output'), x: 1540, y: 300, params: {label: 'Each day: observed, expected, threshold and signal'}};
   bundle.workflows.push(workflow(5, 'Does NSSP’s norovirus definition find the outbreak?', [table, rules, select, series, detect, chart, out],
     [edge(table.id, rules.id, 'subjects'), edge(rules.id, select.id, 'records'), edge(select.id, series.id, 'cases'),
