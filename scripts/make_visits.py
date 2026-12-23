@@ -10,6 +10,7 @@ What is built in, so a trainee can see what a syndrome definition and a detectio
 - Influenza-like illness falling from 18% of visits in January to 4% by June; gastrointestinal illness steady at 7%.
 - A seeded outbreak: extra gastrointestinal visits among 5 to 17-year-olds at North General, 13 to 22 April 2026,
   rising to about 25 a day and falling away, as a school norovirus outbreak would.
+- A facility silent for a week: East Urgent Care, 9 to 15 March 2026, its visits never received (scripts/silence.py).
 
 data/visits.csv holds what a surveillance system would receive. data/truth.csv holds, for each visit, the syndrome it
 was generated as and whether it belongs to the seeded outbreak: kept apart, as truth is never in the data.
@@ -17,7 +18,7 @@ was generated as and whether it belongs to the seeded outbreak: kept apart, as t
 python3 scripts/make_visits.py   (standard library only; seed 20261121, so the files are the same on every run)
 """
 import csv, datetime as dt, math, os, random
-import diagnoses
+import diagnoses, silence
 
 R = random.Random(20261121)
 START, DAYS = dt.date(2026, 1, 5), 175
@@ -102,6 +103,8 @@ def main():
         v['age_years'] = ages.randint(lo, hi)
     # DISCHARGE DIAGNOSES AND THE SEEDED MEASLES CLUSTER (2026-11-26), each drawn by sequences of their own: scripts/diagnoses.py.
     seeded_events = diagnoses.add(visits, truth, START, DAYS)
+    # A FACILITY SILENT FOR A WEEK (2026-12-23), applied last so no other visit changes: scripts/silence.py.
+    visits, truth = silence.apply(visits, truth)
     with open(os.path.join(out, 'visits.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(visits[0]))
         w.writeheader(); w.writerows(visits)

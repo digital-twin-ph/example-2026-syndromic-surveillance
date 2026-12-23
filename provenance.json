@@ -14,10 +14,12 @@
   "diagnosesBy": "scripts/diagnoses.py",
   "definitionsBy": "scripts/nssp_rules.py",
   "projectBy": "scripts/build_project.mjs",
-  "updated": "2026-11-26"
+  "updated": "2026-12-23",
+  "silencedBy": "scripts/silence.py",
+  "projectRefreshedBy": "scripts/refresh_visits.mjs"
  },
  "builtIn": {
-  "visits": 24328,
+  "visits": 24136,
   "days": 175,
   "from": "2026-01-05",
   "to": "2026-06-28",
@@ -48,13 +50,24 @@
    ],
    "missing": "about one visit in eight",
    "delayDays": "0 to 5"
+  },
+  "silentFacilityWeek": {
+   "facility": "East Urgent Care",
+   "from": "2026-03-09",
+   "to": "2026-03-15",
+   "visitsNotReceived": 192,
+   "kept": "in data/truth.csv, received_in_feed 0"
+  },
+  "register": {
+   "file": "data/facilities.csv",
+   "units": 3
   }
  },
  "licence": "CC BY 4.0 (LICENSE-data) for the made-up visits and scripts; NSSP definitions, SNOMED CT identifiers and ICD-11 codes keep their owners' terms (LICENSE-data)",
  "doesNotEstablish": "Anything about any real place, facility or outbreak; how well a syndrome definition does on real chief complaints, which are more varied than these.",
  "sha256": {
-  "data/visits.csv": "d29e5da14c6c933cebf479e7cae80b2bc230e61db655d82a9171e43cce0297b2",
-  "data/truth.csv": "88a01cf3403b8f30f8de4bc662468fff969f1b6eef69c8e613a8c5a9ff031a7b",
+  "data/visits.csv": "51a5630d37a63feddff68d94e2765788410862f4d1b1022df1a96d2b8ab05573",
+  "data/truth.csv": "281e1636ea50f6daceae39cf5bc1df98a48de1f45ca9bcafcd2822a9c788fdee",
   "data/visits-columns.csv": "84f28c41178f0cdb87ce6135acfa39195d787120e84e1ecd875dda0aba380ec0",
   "data/syndromes.ruleset.json": "93ee93d8d140580e111c90c9da2e395a4895a25dd257a1e34d3d9f1e64b314b3",
   "data/syndromes-first-attempt.ruleset.json": "68128b4f94c30f8997c689e63e6918f1c0b6ac66eb89ecf7adad5704d42183a9",
@@ -66,10 +79,13 @@
   "data/nssp/ili-ccdd-v1.syntax.txt": "ca53455dfc6b8889c3b662f04f9febd8b401f0e65b53efaaa43631d6d5015418",
   "data/nssp/norovirus-v1.syntax.txt": "1e23bd4726936ac6047943c71782bd3c48dd4d83b6712480f7bf45a4df7e6222",
   "data/nssp/transcription-notes.txt": "d42ee5fe1970396c8cb020878babcece61bc4487fdc58e76cab274f2a725458b",
-  "scripts/make_visits.py": "1d67580deb2f04a53242aecac5debd7f8dcc1bf98877271ad1920d9d6709e486",
+  "scripts/make_visits.py": "b661bbec64e7c4c620e8dc66fbe915ecaf9bda79f614672915bff1b9bc5b6f2b",
   "scripts/diagnoses.py": "b2ce2a1e8a3a263411e5915064fea4a3500d04c98a7329b54371daa7078e5140",
   "scripts/nssp_rules.py": "fa6e35661972232b9febcf858227f491f072ad5ef2e03249be5487fea8149212",
-  "scripts/build_project.mjs": "c4b975c5e9be167348903e665b734733bc6457fd54ddadb4d4f12982dee3487a"
+  "scripts/build_project.mjs": "49a3642529a5b0a896a3f64378c4a0aa3c9db6c767b8d0918a7080d4a14b2f58",
+  "data/facilities.csv": "d6d43d98861a4a877f8e9d9c39c4b4d53a603408156678ed3862484421150157",
+  "scripts/silence.py": "cf67c32838bf88549a7a7713d9164e2cf439c83e91ee1ae3e99be4299f709793",
+  "scripts/refresh_visits.mjs": "01296aefcc25e056a7a6698d6098c4bf046024dc9c98747903e4ddf792ae5584"
  },
  "sources": [
   {

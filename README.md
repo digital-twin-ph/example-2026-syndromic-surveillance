@@ -42,9 +42,9 @@ publishes: **ILI CCDD v1**, **CDC Broad Acute Respiratory DD v1**, **Norovirus v
 
 | Definition | Visits it matches | What it was meant to find |
 | --- | --- | --- |
-| ILI CCDD v1 | 2,177 | influenza-like illness: a fever and a cough or sore throat, or influenza named in words or codes |
-| CDC Broad Acute Respiratory DD v1 | 2,987 | any acute respiratory illness, from the discharge diagnosis alone |
-| Norovirus v1 | 223, among them 85 of the outbreak's 113 visits | norovirus, in words or the code A08.1 |
+| ILI CCDD v1 | 2,157 | influenza-like illness: a fever and a cough or sore throat, or influenza named in words or codes |
+| CDC Broad Acute Respiratory DD v1 | 2,961 | any acute respiratory illness, from the discharge diagnosis alone |
+| Norovirus v1 | 222, among them 85 of the outbreak's 113 visits | norovirus, in words or the code A08.1 |
 | CDC Measles CCDD v1 | 10, all 10 of the seeded measles visits; none of the 6 MMR vaccination visits | measles, but not a measles vaccination |
 
 **What a trainee can see in them.**
@@ -77,9 +77,9 @@ differently, it says so in `data/nssp/transcription-notes.txt`:
 
 | File | What it is |
 | --- | --- |
-| `data/visits.csv` | 24,328 visits, Monday 5 January to Sunday 28 June 2026: date, facility, age group, sex, the chief complaint as triage wrote it, age in years, and the discharge diagnosis in ICD-10, ICD-11 and SNOMED CT with the day it was received |
+| `data/visits.csv` | 24,136 visits, Monday 5 January to Sunday 28 June 2026: date, facility, age group, sex, the chief complaint as triage wrote it, age in years, and the discharge diagnosis in ICD-10, ICD-11 and SNOMED CT with the day it was received |
 | `data/visits-columns.csv` | Its data dictionary |
-| `data/truth.csv` | For each visit, the syndrome it was generated as, and whether it belongs to the seeded outbreak or the seeded measles cluster. **Not for the workflow**: it is what a trainee checks their syndrome definitions and their signals against |
+| `data/truth.csv` | For each visit, the syndrome it was generated as, and whether it belongs to the seeded outbreak or the seeded measles cluster, and whether the feed received it. **Not for the workflow**: it is what a trainee checks their syndrome definitions and their signals against |
 | `data/syndromes-first-attempt.ruleset.json` | Syndrome definitions as a first attempt might write them: a few words each. Upload it into Apply ruleset's JSON view |
 | `data/syndromes.ruleset.json` | The worked definitions: more words, and exclusions that keep a visit to one syndrome |
 | `data/nssp-syndromes.ruleset.json` | NSSP's four definitions as Apply ruleset reads them, with ICD-10 and SNOMED CT |
@@ -88,9 +88,11 @@ differently, it says so in `data/nssp/transcription-notes.txt`:
 | `data/nssp/icd11-translation.csv` | Fieldwork's ICD-11 translation of the definitions' ICD-10-CM codes |
 | `data/nssp/transcription-notes.txt` | Where the transcription reads the query differently from ESSENCE |
 | `fieldwork-project.json.gz` | The Fieldwork project: the five workflows above |
-| `scripts/make_visits.py`, `scripts/diagnoses.py` | The generator: standard-library Python, the same files on every run. The diagnoses step checks every code against WHO's ICD-11 files and SNOMED International's Global Patient Set, which it is given |
+| `data/facilities.csv` | The register: the three facilities expected to report |
+| `scripts/make_visits.py`, `scripts/diagnoses.py`, `scripts/silence.py` | The generator: standard-library Python, the same files on every run. The diagnoses step checks every code against WHO's ICD-11 files and SNOMED International's Global Patient Set, which it is given |
 | `scripts/nssp_rules.py` | The transcription: NSSP's published queries into Apply ruleset's rules |
-| `scripts/build_project.mjs` | Builds the project with Fieldwork's own modules and runs every workflow before writing it |
+| `scripts/build_project.mjs` | Built the project with Fieldwork's own modules, running every workflow before writing it |
+| `scripts/refresh_visits.mjs` | Reads the visits again into every workflow and runs each, after a change to the visits |
 
 ## What is built in
 
@@ -108,6 +110,10 @@ differently, it says so in `data/nssp/transcription-notes.txt`:
 - **A seeded measles cluster**: 10 rash visits among children at Riverside Community, 4 to 24 May 2026, written as
   measles ("measels exposure, rash") and diagnosed B05.9; and 6 visits for MMR vaccination, which a measles definition
   should leave out.
+- **A facility silent for a week**: East Urgent Care sent nothing from Monday 9 to Sunday 15 March 2026. Its 192
+  visits that week happened, and the feed never received them, so `visits.csv` leaves them out; `truth.csv` keeps them,
+  with `received_in_feed` 0. That week's counts are low because a facility did not report, not because fewer people
+  were ill.
 
 ## How good are the syndrome definitions?
 
@@ -121,7 +127,7 @@ Each definition is a list of words a chief complaint contains, and words it must
 | Rash | 60% | 100% | 100%, 100% |
 | Injury | 46% | 100% | 100%, 100% |
 
-The first attempt also gives 1,341 visits two syndromes ("fever and cough" is both influenza-like and respiratory),
+The first attempt also gives 1,332 visits two syndromes ("fever and cough" is both influenza-like and respiratory),
 so Apply ruleset gives them none and says so. The worked definitions find every visit because they were written
 from the same list of complaints the generator draws on: real chief complaints are more varied, and no definition
 is perfect. Improving the first attempt, and watching what each change does to the counts, is the exercise.
