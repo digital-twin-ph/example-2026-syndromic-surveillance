@@ -15,7 +15,7 @@ diagnosis follows days later, if at all. This example does that in three steps a
 
 ## In Fieldwork
 
-`fieldwork-project.json.gz` is the project, five workflows:
+`fieldwork-project.json.gz` is the project, six workflows:
 
 1. **Which syndrome does each complaint say?** The visits, and Apply ruleset with the worked definitions.
 2. **Was there an unusual rise in any syndrome?** The same, counted by day and syndrome (Cases by period, each row one
@@ -31,6 +31,12 @@ diagnosis follows days later, if at all. This example does that in three steps a
    no, and a column for each part of it, named as NSSP's own fact sheet names the part.
 5. **Does NSSP's norovirus definition find the outbreak?** The visits Norovirus v1 matches, counted by day, then
    CUSUM over the first four weeks: 9 days signal, from 13 April, the outbreak's first day.
+6. **Did every facility report every week?** The visits counted by week (Cases by period, each row one visit), with
+   each week's reporting completeness by facility against the register of the three facilities expected to report
+   (`data/facilities.csv`). One week of 25 falls below the 80% target: the week beginning 9 March, at 66.7%, East Urgent
+   Care silent. That week's count is low because a facility did not report, and the step's sentence and the curve's
+   caption say so. Without the register, Cases by period expects the facilities seen anywhere in the series, which
+   here are the same three; a facility that never reported at all would then not be expected, and so not missed.
 
 To try the first attempt at keywords instead, open Apply ruleset's **Configure…**, choose **JSON**, and **Upload** the
 other file.
@@ -87,7 +93,7 @@ differently, it says so in `data/nssp/transcription-notes.txt`:
 | `data/nssp/*.syntax.txt` | Each definition's query, as NSSP's page publishes it |
 | `data/nssp/icd11-translation.csv` | Fieldwork's ICD-11 translation of the definitions' ICD-10-CM codes |
 | `data/nssp/transcription-notes.txt` | Where the transcription reads the query differently from ESSENCE |
-| `fieldwork-project.json.gz` | The Fieldwork project: the five workflows above |
+| `fieldwork-project.json.gz` | The Fieldwork project: the six workflows above |
 | `data/facilities.csv` | The register: the three facilities expected to report |
 | `scripts/make_visits.py`, `scripts/diagnoses.py`, `scripts/silence.py` | The generator: standard-library Python, the same files on every run. The diagnoses step checks every code against WHO's ICD-11 files and SNOMED International's Global Patient Set, which it is given |
 | `scripts/nssp_rules.py` | The transcription: NSSP's published queries into Apply ruleset's rules |

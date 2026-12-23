@@ -16,7 +16,8 @@
   "projectBy": "scripts/build_project.mjs",
   "updated": "2026-12-23",
   "silencedBy": "scripts/silence.py",
-  "projectRefreshedBy": "scripts/refresh_visits.mjs"
+  "projectRefreshedBy": "scripts/refresh_visits.mjs",
+  "workflow6By": "tests/syndromic-completeness.browser.mjs in Fieldwork, through the interface (Chromium)"
  },
  "builtIn": {
   "visits": 24136,
@@ -85,7 +86,7 @@
   "scripts/build_project.mjs": "49a3642529a5b0a896a3f64378c4a0aa3c9db6c767b8d0918a7080d4a14b2f58",
   "data/facilities.csv": "d6d43d98861a4a877f8e9d9c39c4b4d53a603408156678ed3862484421150157",
   "scripts/silence.py": "cf67c32838bf88549a7a7713d9164e2cf439c83e91ee1ae3e99be4299f709793",
-  "scripts/refresh_visits.mjs": "01296aefcc25e056a7a6698d6098c4bf046024dc9c98747903e4ddf792ae5584"
+  "scripts/refresh_visits.mjs": "3223288ea700e96d2fd345e7d61a5c3567e6d15cb08ff71fd322344cb7d4b444"
  },
  "sources": [
   {
